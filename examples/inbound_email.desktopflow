@@ -1,0 +1,75 @@
+{
+  "format": "desktopflow",
+  "package_version": 2,
+  "schema_version": 2,
+  "min_app_version": "1.1.0",
+  "app_version": "1.1.0",
+  "created": "2026-01-01T00:00:00",
+  "description": "Example: Inbound Email follow-up (simulation example)",
+  "required_providers": [],
+  "required_targets": [],
+  "dependencies": {},
+  "workflows": [
+    {
+      "schema_version": 2,
+      "id": "tpl-inbound-email",
+      "name": "Inbound Email follow-up (simulation example)",
+      "description": "Assign this workflow to Inbound Email in Interaction Settings. The provider must confirm acceptance before the follow-up runs.",
+      "version": 1,
+      "enabled": false,
+      "status": "active",
+      "trigger": {
+        "type": "manual",
+        "params": {}
+      },
+      "settings": {
+        "cooldown_s": 5,
+        "max_runtime_s": 120,
+        "estimated_seconds_saved": 0,
+        "allow_as_subworkflow": false
+      },
+      "variables": {},
+      "targets": {},
+      "steps": [
+        {
+          "id": "s01",
+          "action": "notify",
+          "params": {
+            "level": "info",
+            "message": "Inbound Email accepted in the simulator."
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": ""
+        }
+      ],
+      "changelog": []
+    }
+  ],
+  "interaction_settings": {
+    "email": {
+      "enabled": false,
+      "configured": true,
+      "delay_s": 1.0,
+      "workflow_id": "tpl-inbound-email",
+      "accept_target": "",
+      "rules": [
+        {
+          "mode": "contains",
+          "source": "any",
+          "text": "Inbound Email"
+        }
+      ]
+    }
+  },
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "e0d76dde35c3d6dccc253bef1a097b0190866ba277d267ce506c37eef1c17d2b"
+  }
+}

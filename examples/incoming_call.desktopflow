@@ -1,0 +1,535 @@
+{
+  "format": "desktopflow",
+  "package_version": 1,
+  "schema_version": 2,
+  "min_app_version": "1.0.0",
+  "app_version": "1.1.0",
+  "created": "2026-01-01T00:00:00",
+  "description": "Example: Incoming call: answer and look up caller",
+  "required_providers": [
+    "interaction.events"
+  ],
+  "required_targets": [
+    "tpl-incoming-call/accept_button",
+    "tpl-incoming-call/call_active",
+    "tpl-incoming-call/caller_id_field",
+    "tpl-incoming-call/lookup_window",
+    "tpl-incoming-call/mute_button",
+    "tpl-incoming-call/result_text",
+    "tpl-incoming-call/search_box",
+    "tpl-incoming-call/search_button"
+  ],
+  "dependencies": {},
+  "workflows": [
+    {
+      "schema_version": 2,
+      "id": "tpl-incoming-call",
+      "name": "Incoming call: answer and look up caller",
+      "description": "Example: when a voice interaction rings, wait the configured delay, accept it, optionally mute (off by default), copy the caller identifier and search for it in the lookup application.",
+      "version": 1,
+      "enabled": false,
+      "status": "active",
+      "trigger": {
+        "type": "interaction_incoming",
+        "params": {
+          "media": "voice"
+        }
+      },
+      "settings": {
+        "cooldown_s": 3,
+        "max_runtime_s": 90,
+        "estimated_seconds_saved": 20,
+        "allow_as_subworkflow": false
+      },
+      "variables": {
+        "caller_text": "",
+        "caller_id": "",
+        "lookup_result": ""
+      },
+      "targets": {
+        "accept_button": {
+          "label": "Accept (incoming popup)",
+          "kind": "element",
+          "window": {
+            "title_pattern": "* - Workspace",
+            "process_name": "",
+            "class_name": "SimWorkspaceToast"
+          },
+          "selectors": [
+            {
+              "kind": "uia",
+              "automation_id": "AcceptButton"
+            }
+          ],
+          "allow_coordinates": true
+        },
+        "mute_button": {
+          "label": "Mute",
+          "kind": "element",
+          "window": {
+            "title_pattern": "* - Workspace",
+            "process_name": "",
+            "class_name": "SimWorkspaceMain"
+          },
+          "selectors": [
+            {
+              "kind": "uia",
+              "automation_id": "MuteButton"
+            }
+          ],
+          "allow_coordinates": true
+        },
+        "call_active": {
+          "label": "Call active indicator",
+          "kind": "element",
+          "window": {
+            "title_pattern": "* - Workspace",
+            "process_name": "",
+            "class_name": "SimWorkspaceMain"
+          },
+          "selectors": [
+            {
+              "kind": "uia",
+              "automation_id": "HangupButton"
+            }
+          ],
+          "allow_coordinates": true
+        },
+        "caller_id_field": {
+          "label": "Caller identifier field",
+          "kind": "element",
+          "window": {
+            "title_pattern": "* - Workspace",
+            "process_name": "",
+            "class_name": "SimWorkspaceMain"
+          },
+          "selectors": [
+            {
+              "kind": "uia",
+              "automation_id": "CallerIdField"
+            }
+          ],
+          "allow_coordinates": true
+        },
+        "lookup_window": {
+          "label": "Lookup application",
+          "kind": "window",
+          "window": {
+            "title_pattern": "Employee Lookup*",
+            "process_name": "",
+            "class_name": "SimLookupMain"
+          },
+          "selectors": [],
+          "allow_coordinates": false
+        },
+        "search_box": {
+          "label": "Search field",
+          "kind": "element",
+          "window": {
+            "title_pattern": "Employee Lookup*",
+            "process_name": "",
+            "class_name": "SimLookupMain"
+          },
+          "selectors": [
+            {
+              "kind": "uia",
+              "automation_id": "SearchBox"
+            }
+          ],
+          "allow_coordinates": true
+        },
+        "search_button": {
+          "label": "Search button",
+          "kind": "element",
+          "window": {
+            "title_pattern": "Employee Lookup*",
+            "process_name": "",
+            "class_name": "SimLookupMain"
+          },
+          "selectors": [
+            {
+              "kind": "uia",
+              "automation_id": "SearchButton"
+            }
+          ],
+          "allow_coordinates": true
+        },
+        "result_text": {
+          "label": "Search result",
+          "kind": "element",
+          "window": {
+            "title_pattern": "Employee Lookup*",
+            "process_name": "",
+            "class_name": "SimLookupMain"
+          },
+          "selectors": [
+            {
+              "kind": "uia",
+              "automation_id": "ResultText"
+            }
+          ],
+          "allow_coordinates": true
+        }
+      },
+      "steps": [
+        {
+          "id": "s01",
+          "action": "wait_for_element",
+          "params": {
+            "state": "visible"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [
+            {
+              "type": "interaction",
+              "state": "Incoming"
+            }
+          ],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": "accept_button"
+        },
+        {
+          "id": "s02",
+          "action": "wait",
+          "params": {
+            "seconds": 2.5
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [
+            {
+              "type": "interaction",
+              "state": "Incoming"
+            }
+          ],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": ""
+        },
+        {
+          "id": "s03",
+          "action": "click",
+          "params": {},
+          "delay_ms": 0,
+          "timeout_ms": 4000,
+          "retries": 1,
+          "retry_delay_ms": 500,
+          "preconditions": [
+            {
+              "type": "interaction",
+              "state": "Incoming"
+            }
+          ],
+          "verify": {
+            "type": "element",
+            "target": "call_active",
+            "state": "visible"
+          },
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": "accept_button"
+        },
+        {
+          "id": "s04",
+          "action": "if",
+          "params": {
+            "condition": {
+              "type": "and",
+              "items": [
+                {
+                  "type": "setting",
+                  "name": "allow_mute"
+                },
+                {
+                  "type": "element",
+                  "target": "mute_button",
+                  "state": "toggled_off"
+                }
+              ]
+            }
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "then": [
+            {
+              "id": "s05",
+              "action": "click",
+              "params": {},
+              "delay_ms": 0,
+              "timeout_ms": 5000,
+              "retries": 0,
+              "retry_delay_ms": 500,
+              "preconditions": [],
+              "verify": {
+                "type": "element",
+                "target": "mute_button",
+                "state": "toggled_on"
+              },
+              "on_failure": "stop",
+              "enabled": true,
+              "note": "",
+              "target": "mute_button"
+            }
+          ],
+          "else": []
+        },
+        {
+          "id": "s06",
+          "action": "copy_selected_text",
+          "params": {
+            "select_all": false,
+            "store_as": "caller_text"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 2,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": "caller_id_field"
+        },
+        {
+          "id": "s07",
+          "action": "extract_identifier",
+          "params": {
+            "pattern": "digits",
+            "source": "caller_text",
+            "store_as": "caller_id"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": ""
+        },
+        {
+          "id": "s08",
+          "action": "validate_text",
+          "params": {
+            "rule": "digits",
+            "min_length": 4,
+            "max_length": 12,
+            "source": "caller_id"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": ""
+        },
+        {
+          "id": "s09",
+          "action": "activate_window",
+          "params": {},
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": "lookup_window"
+        },
+        {
+          "id": "s10",
+          "action": "click",
+          "params": {},
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": "search_box"
+        },
+        {
+          "id": "s11",
+          "action": "keyboard_shortcut",
+          "params": {
+            "keys": "ctrl+a"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": "search_box"
+        },
+        {
+          "id": "s12",
+          "action": "paste_text",
+          "params": {
+            "restore_clipboard": true,
+            "text": "${caller_id}"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": "search_box"
+        },
+        {
+          "id": "s13",
+          "action": "press_key",
+          "params": {
+            "key": "enter"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": null
+        },
+        {
+          "id": "s14",
+          "action": "wait",
+          "params": {
+            "seconds": 0.3
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": ""
+        },
+        {
+          "id": "s15",
+          "action": "read_text",
+          "params": {
+            "store_as": "lookup_result"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 5,
+          "retry_delay_ms": 400,
+          "preconditions": [],
+          "verify": {
+            "type": "var",
+            "var": "lookup_result",
+            "op": "not_equals",
+            "value": "Searching..."
+          },
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": "result_text"
+        },
+        {
+          "id": "s16",
+          "action": "if",
+          "params": {
+            "condition": {
+              "type": "var",
+              "var": "lookup_result",
+              "op": "matches",
+              "value": "Record found.*"
+            }
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "then": [
+            {
+              "id": "s17",
+              "action": "notify",
+              "params": {
+                "level": "info",
+                "message": "Caller lookup completed."
+              },
+              "delay_ms": 0,
+              "timeout_ms": 5000,
+              "retries": 0,
+              "retry_delay_ms": 500,
+              "preconditions": [],
+              "verify": null,
+              "on_failure": "stop",
+              "enabled": true,
+              "note": ""
+            }
+          ],
+          "else": [
+            {
+              "id": "s18",
+              "action": "notify",
+              "params": {
+                "level": "warning",
+                "message": "Lookup returned no record - check manually."
+              },
+              "delay_ms": 0,
+              "timeout_ms": 5000,
+              "retries": 0,
+              "retry_delay_ms": 500,
+              "preconditions": [],
+              "verify": null,
+              "on_failure": "stop",
+              "enabled": true,
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "changelog": []
+    }
+  ],
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "f33fadbedd8cc6302161d09890b91228d252b154f0bd6f49e23356690160174d"
+  }
+}

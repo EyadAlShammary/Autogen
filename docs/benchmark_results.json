@@ -1,0 +1,14 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "provider": "simulation",
+  "startup_runtime_ms": 15.0,
+  "idle_cpu_percent_one_core": 0.44,
+  "active_cpu_percent_one_core": 2.4,
+  "call_workflow_ms_median": 452,
+  "call_workflow_ms_max": 457,
+  "call_workflow_note": "includes the template's fixed 0.3 s wait and 0.15 s paste settle",
+  "action_latency_ms_median": 0,
+  "action_latency_ms_p95": 150,
+  "max_rss_mb": 12.4
+}

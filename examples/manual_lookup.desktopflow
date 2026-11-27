@@ -1,0 +1,166 @@
+{
+  "format": "desktopflow",
+  "package_version": 1,
+  "schema_version": 2,
+  "min_app_version": "1.0.0",
+  "app_version": "1.1.0",
+  "created": "2026-01-01T00:00:00",
+  "description": "Example: Manual lookup of an identifier",
+  "required_providers": [
+    "hotkey"
+  ],
+  "required_targets": [
+    "tpl-manual-lookup/lookup_window",
+    "tpl-manual-lookup/search_box"
+  ],
+  "dependencies": {},
+  "workflows": [
+    {
+      "schema_version": 2,
+      "id": "tpl-manual-lookup",
+      "name": "Manual lookup of an identifier",
+      "description": "Hotkey workflow: search the lookup application for the selected text.",
+      "version": 1,
+      "enabled": false,
+      "status": "active",
+      "trigger": {
+        "type": "hotkey",
+        "params": {
+          "keys": "ctrl+shift+f9"
+        }
+      },
+      "settings": {
+        "cooldown_s": 5,
+        "max_runtime_s": 120,
+        "estimated_seconds_saved": 0,
+        "allow_as_subworkflow": false
+      },
+      "variables": {
+        "selection": "",
+        "value": ""
+      },
+      "targets": {
+        "lookup_window": {
+          "label": "Lookup application",
+          "kind": "window",
+          "window": {
+            "title_pattern": "Employee Lookup*",
+            "process_name": "",
+            "class_name": ""
+          },
+          "selectors": [],
+          "allow_coordinates": false
+        },
+        "search_box": {
+          "label": "Search field",
+          "kind": "element",
+          "window": {
+            "title_pattern": "Employee Lookup*",
+            "process_name": "",
+            "class_name": ""
+          },
+          "selectors": [
+            {
+              "kind": "uia",
+              "automation_id": "SearchBox"
+            }
+          ],
+          "allow_coordinates": true
+        }
+      },
+      "steps": [
+        {
+          "id": "s01",
+          "action": "copy_selected_text",
+          "params": {
+            "select_all": false,
+            "store_as": "selection"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": null
+        },
+        {
+          "id": "s02",
+          "action": "extract_identifier",
+          "params": {
+            "pattern": "alphanumeric_id",
+            "source": "selection",
+            "store_as": "value"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": ""
+        },
+        {
+          "id": "s03",
+          "action": "activate_window",
+          "params": {},
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": "lookup_window"
+        },
+        {
+          "id": "s04",
+          "action": "paste_text",
+          "params": {
+            "restore_clipboard": true,
+            "text": "${value}"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": "search_box"
+        },
+        {
+          "id": "s05",
+          "action": "press_key",
+          "params": {
+            "key": "enter"
+          },
+          "delay_ms": 0,
+          "timeout_ms": 5000,
+          "retries": 0,
+          "retry_delay_ms": 500,
+          "preconditions": [],
+          "verify": null,
+          "on_failure": "stop",
+          "enabled": true,
+          "note": "",
+          "target": null
+        }
+      ],
+      "changelog": []
+    }
+  ],
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "afc24628ef606d54623f5871d3d1c739a9996258b0fb8074907b62b86e8efcdc"
+  }
+}
